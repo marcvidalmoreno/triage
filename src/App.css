@@ -137,7 +137,52 @@
 .nav__pill--on .nav__count { background: rgba(250,249,245,.2); color: var(--canvas); }
 
 /* --- explore split: landscape over table --- */
-.stage--full { padding-bottom: 24px; overflow-y: auto; }
+.stage--full { flex: 1 1 auto; min-height: 0; padding-bottom: 24px; overflow-y: auto; }
+
+/* --- slim footer: frames the piece for a cold reader --- */
+.app__foot {
+  flex: 0 0 auto;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--canvas);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.app__foot-right { display: flex; align-items: center; gap: 14px; }
+
+/* --- About panel: an editorial statement --- */
+.about__scrim {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(20,20,19,.3);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.about {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 88vh; overflow-y: auto;
+  background: var(--canvas);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 32px 36px 28px;
+}
+.about__close { position: absolute; top: 16px; right: 16px; }
+.about__title { margin: 4px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+.about__lead { margin: 16px 0 0; font-size: 18px; line-height: 1.55; }
+.about__lead .lead { font-family: var(--sans); font-weight: 600; color: var(--ink-1); }
+.about__lead .cont { font-family: var(--serif); font-weight: 400; color: var(--ink-1); }
+.about__section { margin-top: 22px; }
+.about__body { margin: 6px 0 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.about__byline { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
+.about__byline strong { color: var(--ink-1); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .app__foot-what { display: none; }
+}
 .stage__split {
   flex: 1 1 auto;
   min-height: 0;

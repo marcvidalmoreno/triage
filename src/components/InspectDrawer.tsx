@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import 'molstar/lib/mol-plugin-ui/skin/light.scss';
 import type { PluginUIContext } from 'molstar/lib/mol-plugin-ui/context';
 import type { Candidate } from '../data/mock';
 import { CLUSTERS } from '../data/mock';

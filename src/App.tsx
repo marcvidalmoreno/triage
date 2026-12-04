@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, lazy, Suspense, type ReactNode } from 'react';
 import './App.css';
 import { CLUSTERS, generateBatch, type Candidate } from './data/mock';
 import { PRESETS, scoreBatch } from './lib/scoring';
@@ -7,9 +7,14 @@ import { ClusterRail } from './components/ClusterRail';
 import { SelectionSummary } from './components/SelectionSummary';
 import { WeightPresets } from './components/WeightPresets';
 import { RankedTable } from './components/RankedTable';
-import { InspectDrawer } from './components/InspectDrawer';
 import { Compare } from './components/Compare';
 import { Shortlist } from './components/Shortlist';
+import { About } from './components/About';
+
+// Mol* is heavy — keep it out of the main bundle; it loads when the drawer opens.
+const InspectDrawer = lazy(() =>
+  import('./components/InspectDrawer').then((m) => ({ default: m.InspectDrawer })),
+);
 
 const BATCH = generateBatch(42);
 const byId = new Map<string, Candidate>(BATCH.map((c) => [c.id, c]));
@@ -26,6 +31,7 @@ export default function App() {
   const [rationales, setRationales] = useState<Map<string, string>>(new Map());
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [inspectId, setInspectId] = useState<string | null>(null);
+  const [showAbout, setShowAbout] = useState(false);
 
   const weights = useMemo(() => PRESETS.find((p) => p.id === presetId)!.weights, [presetId]);
   const scores = useMemo(() => scoreBatch(BATCH, weights), [weights]);
@@ -175,18 +181,30 @@ export default function App() {
         </main>
       )}
 
+      <footer className="app__foot">
+        <span className="app__foot-what">Deciding which AI-designed proteins reach the lab.</span>
+        <span className="app__foot-right">
+          <span className="mono-label">Mock data</span>
+          <button className="linklike" onClick={() => setShowAbout(true)}>About</button>
+        </span>
+      </footer>
+
       {inspectCand && (
-        <InspectDrawer
-          cand={inspectCand}
-          scored={scores.get(inspectCand.id)!}
-          weights={weights}
-          inShortlist={shortlist.has(inspectCand.id)}
-          inCompare={compareIds.includes(inspectCand.id)}
-          onToggleShortlist={() => toggleShortlist(inspectCand.id)}
-          onToggleCompare={() => toggleCompare(inspectCand.id)}
-          onClose={() => setInspectId(null)}
-        />
+        <Suspense fallback={<div className="drawer__scrim" />}>
+          <InspectDrawer
+            cand={inspectCand}
+            scored={scores.get(inspectCand.id)!}
+            weights={weights}
+            inShortlist={shortlist.has(inspectCand.id)}
+            inCompare={compareIds.includes(inspectCand.id)}
+            onToggleShortlist={() => toggleShortlist(inspectCand.id)}
+            onToggleCompare={() => toggleCompare(inspectCand.id)}
+            onClose={() => setInspectId(null)}
+          />
+        </Suspense>
       )}
+
+      {showAbout && <About onClose={() => setShowAbout(false)} />}
     </div>
   );
 }
