@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# Triage
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A calm review workspace for AI-designed proteins. A design model proposes hundreds of candidates; a scientist must decide which few go to the lab. Triage turns that decision into a picture: confidence against novelty, with clusters as territories and a ranked table underneath.
 
-Currently, two official plugins are available:
+![The property landscape: clusters, brushing and the ranked table](docs/screenshot.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live:** https://triage-kappa-dusky.vercel.app (mock data: metric names and directions are real, the numbers are illustrative)
 
-## React Compiler
+## What's in it
+- **Explore:** the property landscape (x = mean pLDDT, y = novelty), cluster rail, rank-by presets, live summary of what is in view.
+- **Compare** and **Shortlist** views, with the 3D structure in Mol\*.
+- `DECISIONS.md` explains every call: metric honesty, why points are neutral ink, the palette.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Run it
+```bash
+npm install
+npm run dev
 ```
+`npm run build` type-checks and builds into `dist/`.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Stack
+React 19, TypeScript, Vite, D3, Mol\* (code-split), Sass.
+
+Made with Claude Code. Author: Marc Vidal Moreno, UX designer and frontend developer.
