@@ -1,5 +1,11 @@
 import { useEffect } from 'react';
 
+const LINKS = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/marcvidalmoreno' },
+  { label: 'GitHub', href: 'https://github.com/marcvidalmoreno' },
+  { label: 'Source code', href: 'https://github.com/marcvidalmoreno/triage' },
+];
+
 export function About({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -25,6 +31,17 @@ export function About({ onClose }: { onClose: () => void }) {
         </p>
 
         <div className="about__section">
+          <span className="mono-label">Why it exists</span>
+          <p className="about__body">
+            AI can now propose proteins faster than anyone can judge them, so the hard part moves
+            to the person who has to choose. I built Triage to explore that moment as a UX
+            designer: show the model's confidence honestly instead of hiding it in one score, keep
+            the scientist's judgement in charge, and make a high-stakes choice feel calm rather than
+            overwhelming. I always stand on the side of the human, even when the user is a lab.
+          </p>
+        </div>
+
+        <div className="about__section">
           <span className="mono-label">The loop</span>
           <p className="about__body">
             See the whole batch as a landscape of confidence against novelty, narrow it by cluster
@@ -44,8 +61,15 @@ export function About({ onClose }: { onClose: () => void }) {
         </div>
 
         <p className="about__byline">
-          A portfolio piece by <strong>Marc Vidal</strong> · React, TypeScript, D3, Mol*.
+          A portfolio piece by <strong>Marc Vidal Moreno</strong> · React, TypeScript, D3, Mol*.
         </p>
+        <nav className="about__links" aria-label="Marc Vidal Moreno elsewhere">
+          {LINKS.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+              {l.label}<span aria-hidden="true"> ↗</span>
+            </a>
+          ))}
+        </nav>
       </div>
     </div>
   );

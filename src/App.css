@@ -179,6 +179,10 @@
 .about__body { margin: 6px 0 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
 .about__byline { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
 .about__byline strong { color: var(--ink-1); font-weight: 600; }
+.about__links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13.5px; }
+.about__links a { color: var(--ink-1); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.about__links a:hover { text-decoration-color: var(--ink-1); }
+.about__links a:focus-visible { outline: 2px solid var(--ink-1); outline-offset: 2px; border-radius: 2px; }
 
 @media (max-width: 560px) {
   .app__foot-what { display: none; }
